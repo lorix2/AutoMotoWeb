@@ -1,0 +1,137 @@
+.profile-page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 2.25rem 2rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.profile-card-admin {
+  max-width: 720px;
+}
+
+.profile-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.profile-info {
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.profile-admin-section {
+  margin-top: 1.5rem;
+}
+
+.profile-subtitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.profile-error {
+  color: #dc2626;
+  margin-bottom: 0.75rem;
+}
+
+.profile-success {
+  color: #65a30d;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.profile-table-wrapper {
+  overflow-x: auto;
+}
+
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.profile-table th,
+.profile-table td {
+  padding: 0.65rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.profile-promote-btn {
+  padding: 0.4rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #84cc16;
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-promote-btn:hover {
+  background-color: #65a30d;
+}
+
+.profile-admin-badge {
+  color: #65a30d;
+  font-weight: 700;
+}
+
+/* Mode sombre automatique */
+@media (prefers-color-scheme: dark) {
+  .profile-card {
+    background-color: rgba(18, 18, 18, 0.9);
+    color: #f8fafc;
+    border-color: #334155;
+  }
+
+  .profile-error {
+    color: #f87171;
+  }
+
+  .profile-success,
+  .profile-admin-badge {
+    color: #84cc16;
+  }
+
+  .profile-table th,
+  .profile-table td {
+    border-bottom-color: #334155;
+  }
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profile-delete-btn {
+  padding: 0.4rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-delete-btn:hover {
+  background-color: #b91c1c;
+}

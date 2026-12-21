@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-image: linear-gradient(rgba(10, 14, 23, 0.72), rgba(10, 14, 23, 0.72)), url('/eau-rouge-spa.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #f8fafc;
+  min-height: 100vh;
+}
+
+
+/* Fond Spa-Francorchamps */
+
+
+/* Navbar */
+.navbar {
+  height: 64px;
+  padding: 0 2.5rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.navbar-logo span {
+  color: #84cc16;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navbar-links a {
+  color: #334155;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.navbar-links a.active,
+.navbar-links a:hover {
+  color: #84cc16;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-outline {
+  padding: 0.45rem 1.1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.btn-accent {
+  padding: 0.45rem 1.1rem;
+  background-color: #84cc16;
+  color: #0f172a;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.btn-accent:hover {
+  background-color: #65a30d;
+}
+
+/* Mode sombre automatique */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #0d1117;
+    color: #f8fafc;
+  }
+
+  .hero-bg {
+    background:
+      linear-gradient(rgba(10, 14, 23, 0.72), rgba(10, 14, 23, 0.72)),
+      url('../../public/eau-rouge-spa.jpg') center/cover no-repeat fixed;
+  }
+
+  .navbar {
+    background-color: #0d1117;
+    border-bottom: 1px solid #334155;
+  }
+
+  .navbar-logo {
+    color: #f8fafc;
+  }
+
+  .navbar-links a {
+    color: #cbd5e1;
+  }
+
+  .btn-outline {
+    border-color: #334155;
+    color: #f8fafc;
+  }
+}

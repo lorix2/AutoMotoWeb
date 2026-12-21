@@ -1,0 +1,77 @@
+     <section id="home">
+          <p>Bienvenue sur votre frontend</p>
+          <div className="flex">
+            <article>
+              <h2>Ajouter un utilisateur</h2>
+
+              <form onSubmit={handleCreate}>
+                <label htmlFor="name">Nom</label>
+                <input
+                  id="name"
+                  type="text"
+                  value={newUser.name}
+                  onChange={(e) => setNewUser({...newUser, name:e.target.value})}
+                  placeholder="Nom de l'utilisateur"
+                  required
+                />
+
+                <button type="submit">
+                  Ajouter
+                </button>
+              </form>
+            </article>
+            {users.length === 0 ? 
+              <p>Aucun utilisateur trouvé</p>
+            : 
+              <article>
+                <h2>Liste des utilisateurs</h2>
+                <ul>
+                  {users.map((user) => (
+                    <li key={user.id}>
+                      <h6>{user.id} - {user.name}</h6>
+
+                      <button className='secondary' onClick={() => handleDelete(user.id)}>
+                        Supprimer
+                      </button>
+                      <button onClick={() => setEditUser(user)}>
+                        Modifier
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            }
+            <article>
+              <h2>Modifier un utilisateur</h2>
+              {editUser ?
+                <form onSubmit={handleEdit}>
+                  <label htmlFor="edit-name">Nom</label>
+
+                  <input
+                    id="edit-name"
+                    type="text"
+                    value={editUser.name}
+                    onChange={(e) =>
+                      setEditUser({
+                        ...editUser,
+                        name: e.target.value
+                      })
+                    }
+                    placeholder="Nom de l'utilisateur"
+                    required
+                  />
+                  <div className='flex'>
+                    <button className='secondary' type="button" onClick={() => setEditUser(null)}>
+                      Annuler
+                    </button>
+                    <button type="submit">
+                      Modifier
+                    </button>
+                  </div>
+                </form>
+              :
+                <p>Sélectionnez un utilisateur</p>
+              }
+            </article>
+            </div>
+      </section>
