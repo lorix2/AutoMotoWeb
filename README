@@ -1,4 +1,10 @@
+Projet Programmation/Techniques Web et mobile 
+
 Mode Dev
 
 docker compose --env-file .env.dev up -d --build
 docker compose --env-file .env.dev up
+
+Admin login:
+
+admin@automoto.be/Admin1234!
