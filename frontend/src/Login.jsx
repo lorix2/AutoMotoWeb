@@ -31,7 +31,7 @@ export default function Login({ setUser }) {
         try {
             await onLogin({ email, password });
         } catch (err) {
-            setError(err.response?.data?.detail || 'Une erreur est survenue.');
+            setError(err.response?.data?.detail || 'Mauvais identifiants');
         }
         };
 
@@ -70,7 +70,9 @@ export default function Login({ setUser }) {
             <p className="auth-link">
                 Pas encore de compte ? <Link to="/inscription">Inscription</Link>
             </p>
+            {error && <p className="auth-error">{error}</p>}
             </section>
+            
         </div>
     );
 }

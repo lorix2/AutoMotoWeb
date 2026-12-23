@@ -1,21 +1,27 @@
 .profile-page {
-  min-height: calc(100vh - 64px);
+  margin-top: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
 }
 
 .profile-card {
   width: 100%;
   max-width: 460px;
-  background-color: rgba(255, 255, 255, 0.92);
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
+  background-color: rgba(0, 0, 0, 0.719);
+  color: #ffffff;
+  
   border-radius: 12px;
   padding: 2.25rem 2rem;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  
+  
+}
+
+.profile-container{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
 }
 
 .profile-card-admin {
@@ -33,6 +39,8 @@
   margin-bottom: 1.5rem;
   line-height: 1.8;
 }
+
+
 
 .profile-admin-section {
   margin-top: 1.5rem;
@@ -90,29 +98,6 @@
 .profile-admin-badge {
   color: #65a30d;
   font-weight: 700;
-}
-
-/* Mode sombre automatique */
-@media (prefers-color-scheme: dark) {
-  .profile-card {
-    background-color: rgba(18, 18, 18, 0.9);
-    color: #f8fafc;
-    border-color: #334155;
-  }
-
-  .profile-error {
-    color: #f87171;
-  }
-
-  .profile-success,
-  .profile-admin-badge {
-    color: #84cc16;
-  }
-
-  .profile-table th,
-  .profile-table td {
-    border-bottom-color: #334155;
-  }
 }
 
 .profile-actions {

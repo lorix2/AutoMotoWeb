@@ -54,8 +54,9 @@ function App() {
         },
         {
           path: 'profil',
-          element: <Profile user={user} />,
+          element: <Profile user={user} setUser={setUser} />,
         },
+
         {
           path: '*',
           element: <NotFound />,

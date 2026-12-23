@@ -31,17 +31,17 @@ export function Navbar({ user, onLogout }) {
             <NavLink to="/profil" title="Modifier mon profil" className={({ isActive }) => `nav-profile ${isActive ? 'active' : ''}`}>
               {user.name} 
             </NavLink>
-            <button className="secondary" onClick={onLogout}>
+            <button className="nav-button" onClick={onLogout}>
               Déconnexion
             </button>
           </>
         ) : (
           <>
             <Link to="/connexion">
-              <button className="secondary">Connexion</button>
+              <button className="nav-button">Connexion</button>
             </Link>
             <Link to="/inscription">
-              <button>Inscription</button>
+              <button className="nav-button">Inscription</button>
             </Link>
           </>
         )}

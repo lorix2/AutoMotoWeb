@@ -2,11 +2,17 @@ import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import API from './api/api';
 import './styles/Profiles.css';
+import { updateUser } from "./api/users";
 
-export default function Profile({ user }) {
+
+export default function Profile({ user, setUser }) {
   const [users, setUsers] = useState([]);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [name, setName] = useState(user?.name || "");
+  const [email, setEmail] = useState(user?.email || "");
+  const [password, setPassword] = useState("");
+
 
   const isAdmin = user?.role === 'admin';
 
@@ -60,17 +66,66 @@ export default function Profile({ user }) {
     }
   };
 
+    const handleSubmit = async (e) => {
+    e.preventDefault();
+    setMessage("");
+    setError("");
+
+    try {
+      const payload = {
+        name,
+        email,
+        ...(password.trim() !== "" && { password }),
+      };
+      const updated = await updateUser(user.id, payload);
+      setUser(updated);
+      setPassword("");
+      setMessage("Informations mises à jour avec succès !");
+    } catch (err) {
+      console.error("Erreur mise à jour profil:", err);
+      setError(err.response?.data?.detail || "Impossible de mettre à jour le profil");
+    }
+  };
+
 
   return (
     <div className="profile-page">
       <section className={`profile-card ${isAdmin ? 'profile-card-admin' : ''}`}>
         <h1 className="profile-title">Mon profil</h1>
+        <form onSubmit={handleSubmit}>
+          <div className="profile-container">
 
-        <div className="profile-info">
-          <p><strong>Nom :</strong> {user.name}</p>
-          <p><strong>Email :</strong> {user.email}</p>
-          <p><strong>Rôle :</strong> {user.role || 'user'}</p>
-        </div>
+            <label htmlFor="name">Nom :</label>
+            <input
+              type="text"
+              id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+
+            <label htmlFor="email">Email :</label>
+            <input
+              type="email"
+              id="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+
+            <label htmlFor="pass">Nouveau mot de passe :</label>
+            <input
+              type="password"
+              id="pass"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+
+
+            <button type="submit" className="profile-submit">
+              Enregistrer les modifications
+            </button>
+          </div>
+        </form>
+
 
         {isAdmin && (
           <div className="profile-admin-section">

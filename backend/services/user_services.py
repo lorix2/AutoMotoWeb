@@ -44,3 +44,17 @@ def delete_user_by_id(db: Session, user_id: int):
     db.delete(user)
     db.commit()
     return user
+
+def modify_user(db: Session, id: int, name: str, email: str, password: str | None = None, role: str | None = None):
+    user_db = db.query(User).filter(User.id == id).first()
+    if not user_db:
+        return None
+    user_db.name = name
+    user_db.email = email
+    if password:
+        user_db.password = hash_password(password)
+    if role:
+        user_db.role = role
+    db.commit()
+    db.refresh(user_db)
+    return user_db

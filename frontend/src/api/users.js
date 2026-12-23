@@ -24,3 +24,8 @@ export const deleteUser = async (id) => {
     const response = await api.delete(`/users/${id}`);
     return response.data
 }
+
+export const updateUser = async (userId, userData) => {
+  const response = await api.put(`/users/${userId}`, userData);
+  return response.data;
+};

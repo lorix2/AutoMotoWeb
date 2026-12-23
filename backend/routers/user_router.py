@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, Response, HTTPException, status
 from sqlalchemy.orm import Session
 from ..config import SessionLocal
-from ..schemas.user import UserRead, UserCreate, UserLogin
-from ..services.user_services import get_all_users, create_user, authenticate_user, promote_user_to_admin, delete_user_by_id
+from ..schemas.user import UserRead, UserCreate, UserLogin, UserUpdate
+from ..services.user_services import get_all_users, create_user, authenticate_user, promote_user_to_admin, delete_user_by_id, modify_user, get_user
 from ..auth import create_access_token, verify_current_user, is_admin, get_db
 
 
@@ -79,3 +79,30 @@ def delete_user(
         )
 
     return {"message": f"Utilisateur {deleted.name} supprimé."}
+
+@router.put("/{user_id}", response_model=UserRead)
+def modify_users(
+    user_id: int,
+    user: UserUpdate,
+    db: Session = Depends(get_db),
+    current_user_id: int = Depends(verify_current_user)
+):
+    current_user = get_user(db, id=current_user_id)
+    target_user = get_user(db, id=user_id)
+
+    if not target_user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+
+    if current_user.role != "admin" and current_user_id != user_id:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Accès refusé")
+
+    new_role = user.role if (current_user.role == "admin" and user.role) else target_user.role
+
+    return modify_user(
+        db,
+        id=user_id,
+        name=user.name,
+        email=user.email,
+        password=user.password,
+        role=new_role
+    )

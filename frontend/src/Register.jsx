@@ -72,6 +72,7 @@ export default function Register() {
         <p className="auth-link">
             Déjà un compte ? <Link to="/connexion">Connexion</Link>
         </p>
+        {error && <p className="auth-error">{error}</p>}
         </section>
     </div>
   );
