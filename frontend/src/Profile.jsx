@@ -97,6 +97,7 @@ export default function Profile({ user, setUser }) {
 
             <label htmlFor="name">Nom :</label>
             <input
+              className="input-form"
               type="text"
               id="name"
               value={name}
@@ -104,18 +105,19 @@ export default function Profile({ user, setUser }) {
             />
 
             <label htmlFor="email">Email :</label>
-            <input
+            <input 
+              className="input-form"
               type="email"
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
 
-            <label htmlFor="pass">Nouveau mot de passe :</label>
+            <label htmlFor="pass">Nouveau mot de passe : (Laissez vide pour ne pas changer)</label>
             <input
               type="password"
+              className="input-form"
               id="pass"
-              value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
 

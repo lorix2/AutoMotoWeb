@@ -1,10 +1,16 @@
 .navbar {
   height: 64px;
   padding: 0 2.5rem;
-  background-color: #000000d5;
+  background-color: rgba(18, 18, 18, 0.9);
+
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  box-sizing: border-box;
+  
 }
 
 .navbar-logo {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import './styles/App.css';
-
+import API from './api/api';
 import Root from './Root';
 import Home from './Home';
 import Login from './Login';
@@ -32,6 +32,7 @@ function App() {
   const handleLogout = () => {
     setUser(null);
     localStorage.removeItem('user');
+    API.post('/users/logout');
   };
 
   const router = createBrowserRouter([

@@ -8,14 +8,11 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
   color: #f8fafc;
-  min-height: 100vh;
+
+  margin: 0;
+  padding-top: 64px;
 }
 
-
-/* Fond Spa-Francorchamps */
-
-
-/* Navbar */
 
 
 .btn-outline {

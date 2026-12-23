@@ -120,3 +120,11 @@
 .profile-delete-btn:hover {
   background-color: #b91c1c;
 }
+
+.input-form{
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: #00000076;
+}
