@@ -62,8 +62,6 @@ function App() {
           path: 'motos',
           element: <Bikes/>,
         },
-
-
         {
           path: '*',
           element: <NotFound />,
