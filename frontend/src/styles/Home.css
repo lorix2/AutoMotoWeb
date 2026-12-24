@@ -2,7 +2,9 @@ section {
     margin-left: 20px;
 }
 
-
+h1{
+  text-align: center;
+}
 .home-center {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
