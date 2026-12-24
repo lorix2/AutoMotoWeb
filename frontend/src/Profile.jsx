@@ -57,6 +57,7 @@ export default function Profile({ user, setUser }) {
     setUsers((prev) =>
       prev.map((u) => (u.id === userId ? { ...u, role: 'user' } : u))
     );
+    setMessage(`Utilisateur promu utilisateur.`);
   } catch (err) {
     console.error('Erreur lors de la rétrogradation:', err);
   }
