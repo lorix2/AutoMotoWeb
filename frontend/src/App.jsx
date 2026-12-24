@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { RouterProvider, createBrowserRouter, Navigate } from 'react-router-dom';
 import './styles/App.css';
 
 import Root from './Root';
@@ -69,7 +69,7 @@ function App() {
         },
         {
           path: 'motos',
-          element: <Bikes/>,
+          element: user ? <Bikes /> : <Navigate to="/connexion" replace />,
         },
         {
           path: '*',

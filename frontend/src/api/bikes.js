@@ -1,6 +1,6 @@
 import api from './api'
 
-export const getUsers = async () => {
-    const response = await api.get('/users/');
+export const getBikes = async () => {
+    const response = await api.get('/bikes/');
     return response.data
 }

@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import './styles/Home.css';
-import API from './api/api';
+import BikeCards  from "./BikeCards";
+
+import { getBikes } from "./api/bikes";
+import './styles/BikesPage.css'
 
 
 
@@ -14,8 +17,8 @@ export default function Bikes() {
     useEffect(() => {
         const fetchBikes = async () => {
         try {
-            const res = await API.get("/bikes/");
-            setBikes(res.data);
+            const data = await getBikes();
+            setBikes(data);
         } catch (err) {
             console.error(err);
             setError("Impossible de charger la liste des motos.");
@@ -27,13 +30,18 @@ export default function Bikes() {
 
     return (
         <section>
-        <h1>Bienvenue dans la connection moto</h1>
+        <h1>Bienvenue dans la collection moto</h1>
         {error && <p>{error}</p>}
-        <ul>
+
+        <div className="grid-bike">
+  
             {bikes.map((bike) => (
-            <li key={bike.id}>{bike.name}</li>
+                <div  key={bike.id}>
+                    <BikeCards bike={bike} />
+                </div>
             ))}
-        </ul>
+  
+        </div>
         </section>
     );
 }
