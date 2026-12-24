@@ -4,7 +4,7 @@ from typing import List
 
 from ..db import get_db
 
-from ..services.bike_services import get_all_bikes, create_bike, get_bike_by_id, update_bike, delete_bike,user_owns_bike, add_remove_bike_user
+from ..services.bike_services import get_all_bikes, create_bike, get_bike_by_id, update_bike, delete_bike,user_owns_bike, add_remove_bike_user, get_user_bikes
 from ..schemas.bike import BikeRead, BikeCreate
 from ..models.bike import Bike
 from ..auth import verify_current_user
@@ -33,6 +33,15 @@ def add_bike(
         image_url=bike.image_url,
         description=bike.description,
     )
+
+@router.get("/mine", response_model=List[BikeRead])
+def read_my_bikes(
+    db: Session = Depends(get_db),
+    current_user_id: int = Depends(verify_current_user),
+):
+    return get_user_bikes(db, current_user_id)
+
+
 
 @router.get("/{bike_id}", response_model=BikeRead)
 def read_bike(bike_id: int, db: Session = Depends(get_db)):
@@ -99,3 +108,5 @@ def toggle_owned(
 ):
     owned = add_remove_bike_user(db, current_user_id, bike_id)
     return {"owned": owned}
+
+

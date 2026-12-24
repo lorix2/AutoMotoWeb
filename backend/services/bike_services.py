@@ -76,3 +76,11 @@ def add_remove_bike_user(db: Session, user_id: int, bike_id: int):
     db.add(new_bike)
     db.commit()
     return True    
+
+def get_user_bikes(db: Session, user_id: int):
+    return (
+        db.query(Bike)
+        .join(UserBike, UserBike.bike_id == Bike.id)
+        .filter(UserBike.user_id == user_id)
+        .all()
+    )

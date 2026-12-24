@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-
+import BikeCards from "./BikeCards";
+import { getMyBikes } from "./api/bikes";
 import './styles/Profiles.css';
 import { getUsers, updateUser, deleteUser, promoteUser, demoteUser } from "./api/users";
-
-
 
 export default function Profile({ user, setUser }) {
   const [users, setUsers] = useState([]);
@@ -13,7 +12,7 @@ export default function Profile({ user, setUser }) {
   const [name, setName] = useState(user?.name || "");
   const [email, setEmail] = useState(user?.email || "");
   const [password, setPassword] = useState("");
-
+  const [myBikes, setMyBikes] = useState([]);
 
   const isAdmin = user?.role === 'admin';
 
@@ -33,6 +32,21 @@ export default function Profile({ user, setUser }) {
     fetchUsers();
   }, [isAdmin]);
 
+  useEffect(() => {
+    if (!user) return;
+
+    const fetchMyBikes = async () => {
+      try {
+        const data = await getMyBikes();
+        setMyBikes(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchMyBikes();
+  }, [user]);
+
   if (!user) {
     return <Navigate to="/connexion" replace />;
   }
@@ -41,11 +55,11 @@ export default function Profile({ user, setUser }) {
     setError('');
     setMessage('');
     try {
-        const updated = await promoteUser(userId);
-        setUsers((prev) =>
-          prev.map((u) => (u.id === userId ? updated : u))
-        );
-        setMessage(`Utilisateur ${updated.name} promu administrateur.`);;
+      const updated = await promoteUser(userId);
+      setUsers((prev) =>
+        prev.map((u) => (u.id === userId ? updated : u))
+      );
+      setMessage(`Utilisateur ${updated.name} promu administrateur.`);
     } catch (err) {
       console.error(err);
       setError("Erreur lors de la promotion de l'utilisateur.");
@@ -53,19 +67,18 @@ export default function Profile({ user, setUser }) {
   };
 
   const handleDemote = async (userId) => {
-  try {
-    await demoteUser(userId);
-    setUsers((prev) =>
-      prev.map((u) => (u.id === userId ? { ...u, role: 'user' } : u))
-    );
-    setMessage(`Utilisateur promu utilisateur.`);
-  } catch (err) {
-    console.error('Erreur lors de la rétrogradation:', err);
-  }
-};
+    try {
+      await demoteUser(userId);
+      setUsers((prev) =>
+        prev.map((u) => (u.id === userId ? { ...u, role: 'user' } : u))
+      );
+      setMessage(`Utilisateur rétrogradé utilisateur.`);
+    } catch (err) {
+      console.error('Erreur lors de la rétrogradation:', err);
+    }
+  };
 
-
-    const handleDelete = async (userId) => {
+  const handleDelete = async (userId) => {
     setError('');
     setMessage('');
     try {
@@ -80,7 +93,7 @@ export default function Profile({ user, setUser }) {
     }
   };
 
-    const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
     setError("");
@@ -101,14 +114,12 @@ export default function Profile({ user, setUser }) {
     }
   };
 
-
   return (
     <div className="profile-page">
       <section className={`profile-card ${isAdmin ? 'profile-card-admin' : ''}`}>
         <h1 className="profile-title">Mon profil</h1>
         <form onSubmit={handleSubmit}>
           <div className="profile-container">
-
             <label htmlFor="name">Nom :</label>
             <input
               className="input-form"
@@ -119,7 +130,7 @@ export default function Profile({ user, setUser }) {
             />
 
             <label htmlFor="email">Email :</label>
-            <input 
+            <input
               className="input-form"
               type="email"
               id="email"
@@ -132,16 +143,15 @@ export default function Profile({ user, setUser }) {
               type="password"
               className="input-form"
               id="pass"
+              value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-
 
             <button type="submit" className="profile-submit">
               Enregistrer les modifications
             </button>
           </div>
         </form>
-
 
         {isAdmin && (
           <div className="profile-admin-section">
@@ -168,42 +178,51 @@ export default function Profile({ user, setUser }) {
                       <td>{u.role}</td>
                       <td className="profile-actions">
                         {u.role !== 'admin' ? (
-                            <button
+                          <button
                             className="profile-promote-btn"
                             onClick={() => handlePromote(u.id)}
-                            >
+                          >
                             Promouvoir Admin
-                            </button>
+                          </button>
                         ) : (
                           <>
                             <span className="profile-admin-badge">Admin</span>
                             {u.id !== 1 && (
-                              <button className="profile-promote-btn"
-                              onClick={() => handleDemote(u.id)}>
-                                      Rétrograder User
+                              <button
+                                className="profile-promote-btn"
+                                onClick={() => handleDemote(u.id)}
+                              >
+                                Rétrograder User
                               </button>
                             )}
                           </>
                         )}
 
-
-
                         {u.id !== 1 && (
-                            <button
+                          <button
                             className="profile-delete-btn"
                             onClick={() => handleDelete(u.id)}
-                            >
+                          >
                             Supprimer
-                            </button>
+                          </button>
                         )}
-
-                        </td>
-
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+          </div>
+        )}
+
+        <h2>Mon inventaire de moto</h2>
+        {myBikes.length === 0 ? (
+          <p>Tu n'as pas encore de moto dans ta collection.</p>
+        ) : (
+          <div className="bikes-grid">
+            {myBikes.map((bike) => (
+              <BikeCards key={bike.id} bike={bike} />
+            ))}
           </div>
         )}
       </section>

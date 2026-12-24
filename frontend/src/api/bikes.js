@@ -33,3 +33,8 @@ export const toggleBikeOwned = async (id) => {
   const response = await api.post(`/bikes/${id}/owned`);
   return response.data.owned;
 };
+
+export const getMyBikes = async () => {
+  const response = await api.get("/bikes/mine");
+  return response.data;
+};
