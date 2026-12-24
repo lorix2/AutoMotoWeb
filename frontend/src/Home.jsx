@@ -6,11 +6,7 @@ export default function Home({ user }) {
     <section className="home-section">
       <div className="home-header">
         <h1>Bienvenue sur AutoMoto</h1>
-        <p>
-          {user
-            ? `Bonjour ${user.name}`
-            : "Connectez-vous pour accéder au catalogue des voitures et des motos."}
-        </p>
+
       </div>
               <div className="home-banner">
   <div className="home-banner-content">
