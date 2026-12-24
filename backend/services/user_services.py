@@ -58,3 +58,13 @@ def modify_user(db: Session, id: int, name: str, email: str, password: str | Non
     db.commit()
     db.refresh(user_db)
     return user_db
+
+def demote_user_to_user(db: Session, user_id: int):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        return None
+    user.role = "user"
+    db.commit()
+    db.refresh(user)
+    return user
+

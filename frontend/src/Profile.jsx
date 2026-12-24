@@ -51,6 +51,18 @@ export default function Profile({ user, setUser }) {
     }
   };
 
+  const handleDemote = async (userId) => {
+  try {
+    await API.patch(`/users/${userId}/demote`);
+    setUsers((prev) =>
+      prev.map((u) => (u.id === userId ? { ...u, role: 'user' } : u))
+    );
+  } catch (err) {
+    console.error('Erreur lors de la rétrogradation:', err);
+  }
+};
+
+
     const handleDelete = async (userId) => {
     setError('');
     setMessage('');
@@ -161,8 +173,18 @@ export default function Profile({ user, setUser }) {
                             Promouvoir Admin
                             </button>
                         ) : (
+                          <>
                             <span className="profile-admin-badge">Admin</span>
+                            {u.id !== 1 && (
+                              <button className="profile-promote-btn"
+                              onClick={() => handleDemote(u.id)}>
+                                      Rétrograder User
+                              </button>
+                            )}
+                          </>
                         )}
+
+
 
                         {u.id !== 1 && (
                             <button
@@ -172,6 +194,7 @@ export default function Profile({ user, setUser }) {
                             Supprimer
                             </button>
                         )}
+
                         </td>
 
                     </tr>

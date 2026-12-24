@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, Response, HTTPException, status
 from sqlalchemy.orm import Session
 from ..config import SessionLocal
 from ..schemas.user import UserRead, UserCreate, UserLogin, UserUpdate
-from ..services.user_services import get_all_users, create_user, authenticate_user, promote_user_to_admin, delete_user_by_id, modify_user, get_user
+from ..services.user_services import get_all_users, create_user, authenticate_user, promote_user_to_admin, delete_user_by_id, modify_user, get_user, demote_user_to_user
 from ..auth import create_access_token, verify_current_user, is_admin, get_db
 
 
@@ -106,3 +106,23 @@ def modify_users(
         password=user.password,
         role=new_role
     )
+
+@router.patch("/{user_id}/demote", response_model=UserRead)
+def demote_user(
+    user_id: int,
+    db: Session = Depends(get_db),
+    current_admin: User = Depends(is_admin),
+):
+    if user_id == 1:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Impossible de rétrograder l'administrateur principal."
+        )
+    user = demote_user_to_user(db, user_id)
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Utilisateur introuvable."
+        )
+    return user
+
