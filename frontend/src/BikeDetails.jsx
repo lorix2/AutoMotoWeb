@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { getBikeById, updateBike, deleteBike } from "./api/bikes";
+import { getBikeById, updateBike, deleteBike, checkBikeOwned, toggleBikeOwned } from "./api/bikes";
 import "./styles/BikeDetails.css";
 
 export default function BikeDetail({ user }) {
@@ -10,6 +10,7 @@ export default function BikeDetail({ user }) {
     const [error, setError] = useState("");
     const [isEditing, setIsEditing] = useState(false);
 
+    const [owned, setOwned] = useState(false);
     const [brand, setBrand] = useState("");
     const [models, setModels] = useState("");
     const [year, setYear] = useState("");
@@ -30,6 +31,8 @@ export default function BikeDetail({ user }) {
                 setCylindree(data.cylindree);
                 setImageUrl(data.image_url || "");
                 setDescription(data.description);
+                const isOwned = await checkBikeOwned(id);
+                setOwned(isOwned);
             } catch (err) {
                 console.error(err);
                 setError("Impossible de charger les détails de cette moto.");
@@ -70,6 +73,16 @@ export default function BikeDetail({ user }) {
         }
     };
 
+    const handleToggleOwned = async () => {
+        try {
+            const newStatus = await toggleBikeOwned(id);
+            setOwned(newStatus);
+        } catch (err) {
+            console.error(err);
+            setError("Erreur lors de la mise à jour de ta collection.");
+        }
+    };
+
     if (error && !bike) return <p>{error}</p>;
     if (!bike) return <p>Chargement...</p>;
 
@@ -100,6 +113,9 @@ export default function BikeDetail({ user }) {
                         <p><strong>Année :</strong> {bike.year}</p>
                         <p><strong>Cylindrée :</strong> {bike.cylindree} cc</p>
                         <p><strong>Description :</strong> {bike.description}</p>
+                        <button type="button" onClick={handleToggleOwned} className={owned ? 'btn-owned-active' : 'btn-owned'}>
+                            {owned ? "Possedé" : "Ajouter à ma collection"}
+                        </button>
 
                         {isAdmin && (
                             <div className="bike-detail-actions">

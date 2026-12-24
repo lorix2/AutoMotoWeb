@@ -78,3 +78,18 @@
     border-radius: 6px;
     border: none;
 }
+
+.btn-owned-active{
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: none;
+    background: #9be016;
+    color: #111;
+}
+.btn-owned{
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: none;
+    background: #000000;
+    color: #fafafa;
+}

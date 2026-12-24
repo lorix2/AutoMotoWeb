@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from ..models.bike import Bike
+from ..models.bike import Bike, UserBike
 
 def get_all_bikes(db: Session):
     return db.query(Bike).all()
@@ -61,3 +61,18 @@ def delete_bike(db: Session, bike_id: int):
     db.commit()
     return True
 
+def user_owns_bike(db: Session, user_id: int, bike_id: int):
+    bike = db.query(UserBike).filter(UserBike.user_id == user_id, UserBike.bike_id == bike_id).first()
+    return bike is not None
+
+def add_remove_bike_user(db: Session, user_id: int, bike_id: int):
+    bike = db.query(UserBike).filter(UserBike.user_id == user_id, UserBike.bike_id == bike_id).first()
+
+    if bike:
+        db.delete(bike)
+        db.commit()
+        return False
+    new_bike = UserBike(user_id=user_id, bike_id=bike_id)
+    db.add(new_bike)
+    db.commit()
+    return True    

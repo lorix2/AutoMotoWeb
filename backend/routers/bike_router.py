@@ -4,9 +4,10 @@ from typing import List
 
 from ..db import get_db
 
-from ..services.bike_services import get_all_bikes, create_bike, get_bike_by_id, update_bike, delete_bike
+from ..services.bike_services import get_all_bikes, create_bike, get_bike_by_id, update_bike, delete_bike,user_owns_bike, add_remove_bike_user
 from ..schemas.bike import BikeRead, BikeCreate
 from ..models.bike import Bike
+from ..auth import verify_current_user
 
 router = APIRouter(prefix="/bikes", tags=["bikes"])
 
@@ -80,3 +81,21 @@ def remove_bike(
             detail="Moto introuvable",
         )
     return None
+
+@router.get("/{bike_id}/owned")
+def check_owned(
+    bike_id: int,
+    db: Session = Depends(get_db),
+    current_user_id: int = Depends(verify_current_user),
+):
+    owned = user_owns_bike(db, current_user_id, bike_id)
+    return {"owned" : owned}
+
+@router.post("/{bike_id}/owned")
+def toggle_owned(
+    bike_id: int,
+    db: Session = Depends(get_db),
+    current_user_id: int = Depends(verify_current_user),
+):
+    owned = add_remove_bike_user(db, current_user_id, bike_id)
+    return {"owned": owned}

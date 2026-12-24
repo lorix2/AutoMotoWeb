@@ -76,3 +76,10 @@ VALUES
         'https://farm2.staticflickr.com/1979/44808114492_b0e30672ba_b.jpg',
         'Trail polyvalent équipé du moteur Boxer ShiftCam.'
     );
+
+CREATE TABLE IF NOT EXISTS user_bikes (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    bike_id INTEGER NOT NULL REFERENCES bikes(id) ON DELETE CASCADE,
+    PRIMARY KEY (user_id, bike_id)
+);
+

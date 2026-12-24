@@ -2,7 +2,17 @@ from fastapi import APIRouter, Depends, Response, HTTPException, status
 from sqlalchemy.orm import Session
 from ..config import SessionLocal
 from ..schemas.user import UserRead, UserCreate, UserLogin, UserUpdate
-from ..services.user_services import get_all_users, create_user, authenticate_user, promote_user_to_admin, delete_user_by_id, modify_user, get_user, demote_user_to_user
+from ..services.user_services import (get_all_users, 
+                                    create_user, 
+                                    authenticate_user, 
+                                    promote_user_to_admin, 
+                                    delete_user_by_id,
+                                    modify_user,
+                                    get_user,
+                                    demote_user_to_user,
+                                    
+
+                                    )
 from ..auth import create_access_token, verify_current_user, is_admin, get_db
 
 

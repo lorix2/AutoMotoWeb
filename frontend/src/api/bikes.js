@@ -23,3 +23,13 @@ export const updateBike = async (id, bikeData) => {
 export const deleteBike = async (id) => {
   await api.delete(`/bikes/${id}`);
 };
+
+export const checkBikeOwned = async (id) => {
+  const response = await api.get(`/bikes/${id}/owned`);
+  return response.data.owned;
+};
+
+export const toggleBikeOwned = async (id) => {
+  const response = await api.post(`/bikes/${id}/owned`);
+  return response.data.owned;
+};
