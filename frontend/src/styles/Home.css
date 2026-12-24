@@ -1,3 +1,136 @@
 section {
     margin-left: 20px;
 }
+
+
+.home-center {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  max-width: 1200px;
+  width: 90%;
+  margin: 3rem auto;
+}
+/*IA pour avoir un bon format*/
+.home-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10; /* Garde une belle proportion sur tous les écrans */
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.home-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Remplit la carte sans déformer l'image */
+  transition: transform 0.35s ease;
+}
+
+.home-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  color: #ffffff;
+}
+
+.home-card-overlay h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  margin: 0 0 0.3rem;
+}
+/*IA pour avoir les bon attribues*/
+.home-card-overlay span {
+  color: #a3e635; /* Ton vert lime */
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Effet au survol */
+.home-card:hover {
+  transform: translateY(-6px);
+  border-color: #a3e635;
+}
+
+.home-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Responsive : 1 seule colonne sur tablette / téléphone */
+@media (max-width: 768px) {
+  .home-categories {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 2rem auto;
+  }
+}
+
+.home-banner {
+  max-width: 1200px;
+  width: 90%;
+  margin: 3rem auto 2rem;
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  
+  
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.home-banner-content {
+  max-width: 680px;
+}
+
+.home-banner-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a3e635;
+  margin-bottom: 0.6rem;
+}
+
+.home-banner-content h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+}
+
+.home-banner-content p {
+  font-size: 1rem;
+  color: #d1d5db;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.home-banner-btn {
+  flex-shrink: 0; 
+  background-color: #a3e635;
+  color: #0b0f14;
+  padding: 0.85rem 1.6rem;
+  border-radius: 10px;
+  
+  text-decoration: none;
+  
+}
+
+
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+  .home-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.8rem 1.5rem;
+  }
+}
+

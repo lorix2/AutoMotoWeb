@@ -57,7 +57,7 @@ function App() {
       children: [
         {
           index: true,
-          element: <Home />,
+          element: <Home user={user}/>,
         },
         {
           path: 'connexion',
