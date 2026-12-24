@@ -4,10 +4,13 @@ from typing import Optional
 class BikeBase(BaseModel):
     brand: str
     models: str
-    year: Optional[int] = None
-    cylindree: Optional[int] = None
+    year: int
+    cylindree: int
     image_url: Optional[str] = None
-    description: Optional[str] = None
+    description: str
+
+class BikeCreate(BikeBase):
+    pass
 
 class BikeRead(BikeBase):
     id: int

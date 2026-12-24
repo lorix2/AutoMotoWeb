@@ -1,11 +1,11 @@
 .card-bike {
     border-color: black;
     background-color: rgba(0, 0, 0, 0.719);
-
+    border-radius: 15px;
     padding: 14px;
     text-align: center;
     min-width: 200px;
-    min-height: 400px;
+
 }
 
 img{
@@ -13,5 +13,31 @@ img{
     height: 250px;
     object-fit: cover;
     display: block;
+    border-radius: 15px;
     
+}
+h2{
+    text-align: left;
+}
+h3{
+    text-align: left;
+}
+p{
+    text-align: justify;
+}
+
+.card-bike-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    width: 100%;
+}
+
+.card-bike {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-bike:hover {
+    transform: translateY(-4px); /*Gemini*/
 }

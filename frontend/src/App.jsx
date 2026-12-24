@@ -10,6 +10,10 @@ import NotFound from './NotFound';
 import Profile from './Profile';
 import Bikes from './Bikes';
 import { logoutUser } from './api/users';
+import BikeForm from './BikeForm';
+import BikeDetail from "./BikeDetails";
+
+
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -69,12 +73,22 @@ function App() {
         },
         {
           path: 'motos',
-          element: user ? <Bikes /> : <Navigate to="/connexion" replace />,
+          element: user ? <Bikes user={user}/> : <Navigate to="/connexion" replace />,
         },
+        {
+          path: 'motos/ajouter',
+          element: user?.role === 'admin' ? <BikeForm /> : <Navigate to="/motos" replace />,
+        },
+        {
+          path: 'motos/:id',
+          element: user ? <BikeDetail user={user}/> : <Navigate to="/connexion" replace />,
+        },
+
         {
           path: '*',
           element: <NotFound />,
         },
+
       ],
     },
   ]);
