@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import API from './api/api';
+
 import './styles/Profiles.css';
-import { updateUser } from "./api/users";
+import { getUsers, updateUser, deleteUser, promoteUser, demoteUser } from "./api/users";
+
 
 
 export default function Profile({ user, setUser }) {
@@ -21,8 +22,8 @@ export default function Profile({ user, setUser }) {
 
     const fetchUsers = async () => {
       try {
-        const res = await API.get('/users/');
-        setUsers(res.data);
+        const data = await getUsers();
+        setUsers(data);
       } catch (err) {
         console.error(err);
         setError("Impossible de charger la liste des utilisateurs.");
@@ -40,11 +41,11 @@ export default function Profile({ user, setUser }) {
     setError('');
     setMessage('');
     try {
-      const res = await API.patch(`/users/${userId}/promote`);
-      setUsers((prev) =>
-        prev.map((u) => (u.id === userId ? res.data : u))
-      );
-      setMessage(`Utilisateur ${res.data.name} promu administrateur.`);
+        const updated = await promoteUser(userId);
+        setUsers((prev) =>
+          prev.map((u) => (u.id === userId ? updated : u))
+        );
+        setMessage(`Utilisateur ${updated.name} promu administrateur.`);;
     } catch (err) {
       console.error(err);
       setError("Erreur lors de la promotion de l'utilisateur.");
@@ -53,7 +54,7 @@ export default function Profile({ user, setUser }) {
 
   const handleDemote = async (userId) => {
   try {
-    await API.patch(`/users/${userId}/demote`);
+    await demoteUser(userId);
     setUsers((prev) =>
       prev.map((u) => (u.id === userId ? { ...u, role: 'user' } : u))
     );
@@ -68,7 +69,7 @@ export default function Profile({ user, setUser }) {
     setError('');
     setMessage('');
     try {
-      await API.delete(`/users/${userId}`);
+      await deleteUser(userId);
       setUsers((prev) => prev.filter((u) => u.id !== userId));
       setMessage("Utilisateur supprimé avec succès.");
     } catch (err) {
