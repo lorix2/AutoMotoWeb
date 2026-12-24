@@ -8,6 +8,7 @@ import Login from './Login';
 import Register from './Register';
 import NotFound from './NotFound';
 import Profile from './Profile';
+import Bikes from './Bikes';
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -57,6 +58,11 @@ function App() {
           path: 'profil',
           element: <Profile user={user} setUser={setUser} />,
         },
+        {
+          path: 'motos',
+          element: <Bikes/>,
+        },
+
 
         {
           path: '*',
