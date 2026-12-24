@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import './styles/App.css';
-import API from './api/api';
+
 import Root from './Root';
 import Home from './Home';
 import Login from './Login';
 import Register from './Register';
 import NotFound from './NotFound';
 import Profile from './Profile';
+import { logoutUser } from './api/users';
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -29,10 +30,18 @@ function App() {
     }
   };
 
-  const handleLogout = () => {
-    setUser(null);
-    localStorage.removeItem('user');
-    API.post('/users/logout');
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+    } catch (err) {
+        console.error('Erreur lors de la déconnexion:', err);
+    } finally {
+        setUser(null);
+        localStorage.removeItem('user');
+    }
+
+
+    
   };
 
   const router = createBrowserRouter([

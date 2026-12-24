@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import API from './api/api';
+import { loginUser } from './api/users';
 import './styles/Auth.css';
 
 export default function Login({ setUser }) {
@@ -9,31 +9,18 @@ export default function Login({ setUser }) {
     const navigate = useNavigate();
     const [error, setError] = useState('');
 
-    const onLogin = async (values) => {
-        const payload = {
-        email: values.email,
-        password: values.password,
-        };
-
-        try {
-        const { data } = await API.post('/users/login', payload);
-        setUser(data.user);
-        navigate('/');
-        } catch (error) {
-        console.error('Erreur lors du login:', error);
-        throw err;
-        }
-    };
-
-        const handleSubmit = async (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
         try {
-            await onLogin({ email, password });
+            const data = await loginUser({ email, password });
+            setUser(data.user);
+            navigate('/');
         } catch (err) {
+            console.error('Erreur lors du login:', err);
             setError(err.response?.data?.detail || 'Mauvais identifiants');
         }
-        };
+    };
 
 
 

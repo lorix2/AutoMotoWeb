@@ -111,7 +111,7 @@ def modify_users(
 def demote_user(
     user_id: int,
     db: Session = Depends(get_db),
-    current_admin: User = Depends(is_admin),
+    admin_user = Depends(is_admin),
 ):
     if user_id == 1:
         raise HTTPException(
