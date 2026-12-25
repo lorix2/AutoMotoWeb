@@ -11,11 +11,20 @@ import { Link } from "react-router-dom";
 
 export default function Bikes({ user }) {
 
-      
+    const [selectedBrand, setSelectedBrand] = useState('');
     const [bikes, setBikes] = useState([]);
     const [error, setError] = useState("");
-
+    const brands = []
     const isAdmin = user?.role === "admin" || user?.is_admin === true;
+
+    bikes.forEach((b) => {
+        if (!brands.includes(b.brand)){
+            brands.push(b.brand);
+        }
+    });
+
+    const filteredBikes = selectedBrand ? bikes.filter((b) => b.brand === selectedBrand) : bikes;
+
 
     useEffect(() => {
         const fetchBikes = async () => {
@@ -38,17 +47,26 @@ export default function Bikes({ user }) {
         <h1>Bienvenue dans la collection moto</h1>
         {error && <p>{error}</p>}
 
-        
-        {isAdmin && (
-            <Link to="/motos/ajouter">
-            <button className="add-bike">Ajouter une moto</button>
-            </Link>
-        )}
+        <div className="top-bar">
+            {isAdmin && (
+                <Link to="/motos/ajouter">
+                <button className="add-bike">Ajouter une moto</button>
+                </Link>
+            )}
         
 
+            <div className="bike-filters">
+                <select value={selectedBrand} onChange={(e) => setSelectedBrand(e.target.value)}>
+                <option value="">Toutes les marques</option>
+                {brands.map((brand) => (
+                    <option key={brand} value={brand}>{brand}</option>
+                ))}
+                </select>
+            </div>
+        </div>
         <div className="grid-bike">
   
-            {bikes.map((bike) => (
+            {filteredBikes.map((bike) => (
                 <div  key={bike.id}>
                     <BikeCards bike={bike} />
                 </div>
